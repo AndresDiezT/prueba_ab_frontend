@@ -1,36 +1,163 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AB Comercial Frontend
 
-## Getting Started
+Frontend para la prueba tecnica full stack de AB Comercial. Implementa home basado en Figma, autenticacion JWT, rutas protegidas, roles `admin` y `viewer`, y CRUD visual de vehiculos consumiendo la API del backend.
 
-First, run the development server:
+## Stack
+
+- Next.js con App Router
+- React
+- TypeScript
+- Tailwind CSS
+- Axios
+- Framer Motion
+- Lucide React
+- Vitest + Testing Library
+
+## Funcionalidad principal
+
+- Home publico con links requeridos por la prueba.
+- Login y registro de usuarios `viewer`.
+- Redireccion al dashboard despues de login o registro.
+- Persistencia de token JWT en `localStorage`.
+- Interceptor HTTP para adjuntar `Authorization: Bearer <token>`.
+- Manejo de expiracion de sesion ante respuestas `401`.
+- Ruta protegida para dashboard.
+- Renderizado condicional por rol:
+  - `viewer`: solo lectura.
+  - `admin`: crear, editar y eliminar vehiculos.
+- CRUD de vehiculos con animaciones.
+- Skeleton loading.
+- Modal de confirmacion de eliminacion.
+- Validaciones de formulario y limites de caracteres alineados con backend.
+- Tests de utilidades, auth, cliente API y componentes principales.
+
+## Variables de entorno
+
+Copia `.env.example` a `.env.local` y ajusta los valores:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+copy .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variables disponibles:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Descripcion |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | URL base del backend incluyendo `/api/v1`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Ejemplo local:
 
-## Learn More
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+```
 
-To learn more about Next.js, take a look at the following resources:
+> Las variables `NEXT_PUBLIC_*` quedan incluidas en el bundle del navegador. No deben contener secretos.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Los links publicos del home (`Monitoring Innovation`, `GPS Control`, repositorio frontend y repositorio backend) se centralizan en `src/lib/config.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Instalacion local
 
-## Deploy on Vercel
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+La aplicacion queda disponible en:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+http://localhost:3000
+```
+
+## Credenciales demo
+
+Estas credenciales vienen del seed del backend:
+
+```text
+admin / Admin12345
+viewer / Viewer12345
+```
+
+El rol `viewer` puede consultar vehiculos. El rol `admin` puede consultar, crear, editar y eliminar.
+
+## Rutas
+
+```text
+/          Home publico
+/login     Login, registro y recuperacion visual
+/dashboard Tabla protegida de vehiculos
+```
+
+## Backend
+
+Configura `NEXT_PUBLIC_API_URL` apuntando al backend local o desplegado:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1
+```
+
+El backend debe exponer:
+
+```text
+POST   /api/v1/auth/login
+POST   /api/v1/auth/register
+GET    /api/v1/vehicles
+POST   /api/v1/vehicles
+PATCH  /api/v1/vehicles/{vehicle_id}
+DELETE /api/v1/vehicles/{vehicle_id}
+```
+
+## Scripts
+
+```bash
+npm run dev        # desarrollo local
+npm run lint       # revision estatica
+npm run test       # tests automatizados
+npm run test:watch # tests en modo watch
+npm run build      # build de produccion
+npm run start      # sirve el build de Next
+```
+
+## Tests
+
+La suite usa Vitest con Testing Library.
+
+```bash
+npm run test
+```
+
+Actualmente cubre:
+
+- Token helpers.
+- Normalizacion de errores de API.
+- Validacion de registro.
+- Interceptor de Axios.
+- Tabla de vehiculos y permisos por rol.
+- Formulario de vehiculos.
+- Modal de eliminacion.
+
+## Despliegue
+
+- Frontend: Vercel o Netlify.
+- Backend: Render.
+- Repositorios publicos.
+
+Variables necesarias en la plataforma:
+
+```text
+NEXT_PUBLIC_API_URL
+```
+
+## Docker opcional
+
+El `Dockerfile` construye y ejecuta la app con Node y Next:
+
+```bash
+docker build ^
+  --build-arg NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1 ^
+  -t ab-comercial-frontend .
+
+docker run --rm -p 3000:3000 ab-comercial-frontend
+```
+
+La aplicacion completa tambien puede levantarse con Docker Compose desde un repositorio opcional que orquesta frontend y backend juntos.
