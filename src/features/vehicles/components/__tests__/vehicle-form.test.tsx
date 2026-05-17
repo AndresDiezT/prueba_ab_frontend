@@ -83,6 +83,26 @@ describe("VehicleForm", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
+  it("clears validation errors when cancelling create mode", async () => {
+    const user = userEvent.setup();
+
+    render(
+      <VehicleForm
+        {...baseProps}
+        mode="create"
+      />,
+    );
+
+    await user.click(screen.getByRole("button", { name: "Crear" }));
+    expect(screen.getByText("Marca obligatoria.")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Cancelar" }));
+
+    expect(screen.queryByText("Marca obligatoria.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Sucursal obligatoria.")).not.toBeInTheDocument();
+    expect(screen.queryByText("Aspirante obligatorio.")).not.toBeInTheDocument();
+  });
+
   it("configures field length limits and counters in active mode", () => {
     render(
       <VehicleForm

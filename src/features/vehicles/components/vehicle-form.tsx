@@ -60,6 +60,11 @@ export function VehicleForm({
     setErrors((current) => ({ ...current, [field]: undefined }));
   }
 
+  function handleCancel() {
+    setErrors({});
+    onCancel();
+  }
+
   function validate(payload: VehiclePayload) {
     const nextErrors: FormErrors = {};
     if (!payload.brand.trim()) nextErrors.brand = "Marca obligatoria.";
@@ -184,7 +189,7 @@ export function VehicleForm({
                     label="Cancelar edición"
                     tone="danger"
                     disabled={isSubmitting}
-                    onClick={onCancel}
+                    onClick={handleCancel}
                   >
                     <Image
                       src="/assets/Icon_cancelar.svg"
@@ -215,7 +220,7 @@ export function VehicleForm({
                 </div>
               ) : (
                 <div className="flex justify-end gap-3">
-                  <TextAction tone="danger" disabled={isSubmitting} onClick={onCancel}>
+                  <TextAction tone="danger" disabled={isSubmitting} onClick={handleCancel}>
                     Cancelar
                   </TextAction>
                   <TextAction tone="brand" disabled={isSubmitting} type="submit">

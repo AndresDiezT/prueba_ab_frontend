@@ -51,7 +51,7 @@ export function SignupForm({
   return (
     <form className="flex w-[min(100%,503px)] flex-col gap-5 md:gap-10" onSubmit={onSubmit}>
       <MotionField>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,211px)_30px_minmax(0,211px)] md:items-end md:justify-center">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,211px)_30px_minmax(0,211px)] md:items-end md:justify-center md:gap-5">
           <AuthInput
             id="signup-first-name"
             label="NOMBRE"
@@ -62,10 +62,10 @@ export function SignupForm({
             error={errors.firstName}
           />
           <div
-            className="hidden h-[41px] items-center justify-center text-[var(--motion-gray)] md:flex"
+            className="-my-1 flex h-7 items-center justify-center text-[var(--motion-gray)] md:my-0 md:h-[41px]"
             aria-hidden
           >
-            <Plus className="h-[36px] w-[36px]" />
+            <Plus className="h-7 w-7 md:h-[36px] md:w-[36px]" />
           </div>
           <AuthInput
             id="signup-last-name"
